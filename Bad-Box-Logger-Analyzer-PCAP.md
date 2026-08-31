@@ -86,3 +86,12 @@ http://speedport.ip/engineer/html/capture.html
 
 <img width="1259" height="794" alt="Speedbox-Logger-pcap" src="https://github.com/user-attachments/assets/20ece4d5-3ec5-45a5-a037-9a249e8e8069" />
 
+HINWEIS:
+Die privaten (lokalen) Bereiche laut Standard (RFC 1918):
+
+10.0.0.0 – 10.255.255.255 (10.)
+172.16.0.0 – 172.31.255.255 (172.16. – 172.31.)
+192.168.0.0 – 192.168.255.255 (192.168.)
+
+Wenn dein Speedport also ein anderes lokales Netz benutzt, das nicht unter diese drei fällt, müsste es ergänzt werden.
+
