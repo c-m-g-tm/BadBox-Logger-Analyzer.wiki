@@ -1,6 +1,6 @@
 Welcome to the BadBox-Logger-Analyzer wiki!
 
-Wenn Sie eine FritzBox oder ein Telekom Router.
+Wenn Sie eine FritzBox oder ein Telekom Router besitzen.
 
 Speedport-Router: So zeichnen Sie den Datenverkehr auf
 Auch Router der Speedport-Serie haben einen sogenannten Capture-Modus: Damit können Sie den Datenverkehr im Heimnetz mitschneiden. 
