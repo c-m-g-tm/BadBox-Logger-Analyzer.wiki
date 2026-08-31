@@ -95,3 +95,52 @@ Die privaten (lokalen) Bereiche laut Standard (RFC 1918):
 
 Wenn dein Speedport also ein anderes lokales Netz benutzt, das nicht unter diese drei fällt, müsste es ergänzt werden.
 
+-------------------
+Mit Wireshark
+-------------------
+Schadsoftware suchen:
+
+dns.flags.response == 0 && (dns.qry.name matches "\.(top|xyz|su|pw|cc|icu)$" || dns.qry.name matches "api|c2|connect")
+
+
+dns.flags.response == 0 && (dns.qry.name matches r"\.(top|xyz|su|pw|cc|icu)$" || dns.qry.name matches r"api|c2|connect")
+
+Die "Malformed Packets" isolieren
+
+_ws.malformed || expert.severity == error
+
+_ws.malformed
+
+Der DNS-Filter (Suche nach BadBox-Servern)
+
+dns.flags.response == 0 && (dns.qry.name contains ".top" || dns.qry.name contains ".xyz" || dns.qry.name contains ".cc" || dns.qry.name contains "tvsnapp" || dns.qry.name contains "giddy" || dns.qry.name contains "echojoy")
+
+Erwartetes Ergebnis: Wenn hier Anfragen von einer Android-TV-Box oder einem No-Name-Tablet auftauchen, ist das ein kritischer Treffer.
+
+Der HTTP-API-Filter (Suche nach der Infektions-Aktivität)
+
+http.request.method == "POST" && (http.request.uri contains "terminal" || http.request.uri contains "apiInfo" || http.request.uri contains "client")
+
+
+Erwartetes Ergebnis: Sehen Sie hier ein No-Name-Gerät, das Daten per POST an eine Ihnen unbekannte IP-Adresse sendet? Dann sollten Sie per Rechtsklick auf das Paket ➔ Follow ➔ HTTP Stream den Inhalt prüfen.
+
+Der Proxy-Filter (Suche nach dem Daten-Missbrauch)
+
+tcp.port == 1080 || tcp.port == 8080 || tcp.port == 3128
+
+Erwartetes Ergebnis: Ein Smart-TV oder eine Streaming-Box hat absolut keinen Grund, Traffic auf Port 1080 (Socks) zu verarbeiten. Taucht hier viel Datenverkehr auf, fungiert das Gerät mit hoher Wahrscheinlichkeit als Botnetz-Knoten.
+
+
+Profi-Tipp für die Netzwerkanalyse (Ausschlussverfahren)
+
+Da Sie vorhin die legitime Domain ://samsungpositioning.com gefunden haben, können Sie diese (und andere bekannte Geräte) ganz einfach ausblenden, um das "Rauschen" im Protokoll zu reduzieren:
+
+! (dns.qry.name contains "samsung")
+Sie können das auch mit dem DNS-Filter kombinieren:
+
+dns.flags.response == 0 && (dns.qry.name contains ".top") && ! (dns.qry.name contains "samsung")
+
+Schlägt einer dieser Filter bei Ihnen an und zeigt Pakete eines bestimmten Geräts aus Ihrem Heimnetzwerk?
+
+
+
