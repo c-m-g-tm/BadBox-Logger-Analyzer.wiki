@@ -142,5 +142,14 @@ dns.flags.response == 0 && (dns.qry.name contains ".top") && ! (dns.qry.name con
 
 Schlägt einer dieser Filter bei Ihnen an und zeigt Pakete eines bestimmten Geräts aus Ihrem Heimnetzwerk?
 
+<img width="1259" height="794" alt="BadBox-2" src="https://github.com/user-attachments/assets/5b598a84-4440-4efc-86a9-82c4e2539e23" />
+
+
+Farbcodierung:
+🔴 Rot = erhöhter Traffic (über dynamischem Schwellenwert)
+🟠 Orange = >50 Verbindungen (BadBox-Verdacht)
+🔵 Blau = normal
+
+
 
 
