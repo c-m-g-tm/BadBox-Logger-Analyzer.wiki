@@ -145,10 +145,10 @@ Schlägt einer dieser Filter bei Ihnen an und zeigt Pakete eines bestimmten Ger�
 <img width="1259" height="794" alt="BadBox-2" src="https://github.com/user-attachments/assets/5b598a84-4440-4efc-86a9-82c4e2539e23" />
 
 
-Farbcodierung:
-🔴 Rot = erhöhter Traffic (über dynamischem Schwellenwert)
-🟠 Orange = >50 Verbindungen (BadBox-Verdacht)
-🔵 Blau = normal
+Farbcodierung:<br>
+🔴 Rot = erhöhter Traffic (über dynamischem Schwellenwert)<br>
+🟠 Orange = >50 Verbindungen (BadBox-Verdacht)<br>
+🔵 Blau = normal<br>
 
 
 
